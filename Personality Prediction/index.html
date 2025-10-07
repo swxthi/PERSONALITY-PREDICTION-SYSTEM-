@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Personality Prediction System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>AI Personality Predictor</h1>
+            </div>
+            <p class="subtitle">Analyze resumes to predict personality traits using artificial intelligence</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload Resume</h3>
+                        <p>Drag and drop your resume file here or click to browse</p>
+                        <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="questionnaire-section" id="questionnaireSection" style="display: none;">
+                <h2>Personality Assessment Questions</h2>
+                <p class="questionnaire-intro">Please answer these questions to help us provide a more accurate personality analysis. Your responses will be combined with your resume analysis for better insights.</p>
+                
+                <form id="personalityForm" class="questionnaire-form">
+                    <div class="question-group">
+                        <h3>1. Work Style Preferences</h3>
+                        <div class="question">
+                            <p>I prefer working:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="workStyle" value="team"> In a team environment</label>
+                                <label><input type="radio" name="workStyle" value="individual"> Independently</label>
+                                <label><input type="radio" name="workStyle" value="both"> Both, depending on the task</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>2. Problem-Solving Approach</h3>
+                        <div class="question">
+                            <p>When facing a challenging problem, I typically:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="problemSolving" value="creative"> Think creatively and explore new solutions</label>
+                                <label><input type="radio" name="problemSolving" value="systematic"> Follow a systematic, step-by-step approach</label>
+                                <label><input type="radio" name="problemSolving" value="collaborative"> Seek input from others and collaborate</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>3. Stress Management</h3>
+                        <div class="question">
+                            <p>In high-pressure situations, I:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="stressManagement" value="calm"> Stay calm and focused</label>
+                                <label><input type="radio" name="stressManagement" value="energized"> Feel energized and perform better</label>
+                                <label><input type="radio" name="stressManagement" value="anxious"> Feel anxious but push through</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>4. Learning Preferences</h3>
+                        <div class="question">
+                            <p>I learn best when:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="learning" value="hands-on"> I can practice hands-on</label>
+                                <label><input type="radio" name="learning" value="theoretical"> I understand the theory first</label>
+                                <label><input type="radio" name="learning" value="collaborative"> I can discuss and collaborate with others</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>5. Communication Style</h3>
+                        <div class="question">
+                            <p>I prefer to communicate:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="communication" value="direct"> Directly and to the point</label>
+                                <label><input type="radio" name="communication" value="detailed"> With detailed explanations</label>
+                                <label><input type="radio" name="communication" value="diplomatic"> Diplomatically and considerately</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>6. Goal Setting</h3>
+                        <div class="question">
+                            <p>When setting goals, I:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="goalSetting" value="structured"> Create detailed, structured plans</label>
+                                <label><input type="radio" name="goalSetting" value="flexible"> Keep them flexible and adaptable</label>
+                                <label><input type="radio" name="goalSetting" value="collaborative"> Involve others in the planning process</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>7. Innovation Attitude</h3>
+                        <div class="question">
+                            <p>Regarding new ideas and innovations:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="innovation" value="enthusiastic"> I'm always excited to try new things</label>
+                                <label><input type="radio" name="innovation" value="cautious"> I prefer proven, reliable methods</label>
+                                <label><input type="radio" name="innovation" value="balanced"> I evaluate each case individually</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <h3>8. Leadership Style</h3>
+                        <div class="question">
+                            <p>If I were to lead a team, I would:</p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="leadership" value="directive"> Provide clear direction and oversight</label>
+                                <label><input type="radio" name="leadership" value="supportive"> Support and empower team members</label>
+                                <label><input type="radio" name="leadership" value="collaborative"> Facilitate collaboration and consensus</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="questionnaire-actions">
+                        <button type="button" class="skip-btn" onclick="skipQuestionnaire()">
+                            <i class="fas fa-forward"></i>
+                            Skip Questions
+                        </button>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-check"></i>
+                            Complete Assessment
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="analysis-section" id="analysisSection" style="display: none;">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Analyzing resume...</p>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>Personality Analysis Results</h2>
+                
+                <div class="personality-traits">
+                    <div class="trait-card">
+                        <div class="trait-header">
+                            <i class="fas fa-users"></i>
+                            <h3>Extroversion</h3>
+                        </div>
+                        <div class="trait-score">
+                            <div class="score-bar">
+                                <div class="score-fill" id="extroversionScore"></div>
+                            </div>
+                            <span class="score-text" id="extroversionText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="trait-card">
+                        <div class="trait-header">
+                            <i class="fas fa-heart"></i>
+                            <h3>Agreeableness</h3>
+                        </div>
+                        <div class="trait-score">
+                            <div class="score-bar">
+                                <div class="score-fill" id="agreeablenessScore"></div>
+                            </div>
+                            <span class="score-text" id="agreeablenessText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="trait-card">
+                        <div class="trait-header">
+                            <i class="fas fa-tasks"></i>
+                            <h3>Conscientiousness</h3>
+                        </div>
+                        <div class="trait-score">
+                            <div class="score-bar">
+                                <div class="score-fill" id="conscientiousnessScore"></div>
+                            </div>
+                            <span class="score-text" id="conscientiousnessText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="trait-card">
+                        <div class="trait-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Neuroticism</h3>
+                        </div>
+                        <div class="trait-score">
+                            <div class="score-bar">
+                                <div class="score-fill" id="neuroticismScore"></div>
+                            </div>
+                            <span class="score-text" id="neuroticismText">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="trait-card">
+                        <div class="trait-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Openness</h3>
+                        </div>
+                        <div class="trait-score">
+                            <div class="score-bar">
+                                <div class="score-fill" id="opennessScore"></div>
+                            </div>
+                            <span class="score-text" id="opennessText">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-summary">
+                    <h3>Analysis Summary</h3>
+                    <div class="summary-content" id="summaryContent">
+                        <!-- Summary will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Career Recommendations</h3>
+                    <div class="recommendations-content" id="recommendationsContent">
+                        <!-- Recommendations will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <button class="analyze-another-btn" onclick="resetAnalysis()">
+                    <i class="fas fa-redo"></i>
+                    Analyze Another Resume
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 AI Personality Predictor. Powered by Artificial Intelligence.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
